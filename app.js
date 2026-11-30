@@ -58,7 +58,6 @@
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const mobileMenu = document.querySelector("[data-mobile-menu]");
   const langToggle = document.querySelector("[data-lang-toggle]");
-  const langLabel = document.querySelector("[data-lang-label]");
 
   function getSavedLang() {
     try {
@@ -82,9 +81,19 @@
     doc.lang = nextLang;
     saveLang(nextLang);
 
-    if (langLabel) {
-      langLabel.textContent = nextLang.toUpperCase();
-    }
+    const labelText = nextLang === "vi" ? "🇻🇳 Tiếng Việt" : "🇺🇸 English";
+    const switchAria =
+      nextLang === "vi"
+        ? "Chuyển sang tiếng Anh / Switch to English"
+        : "Chuyển sang tiếng Việt / Switch to Vietnamese";
+
+    document.querySelectorAll("[data-lang-label]").forEach((el) => {
+      el.textContent = labelText;
+    });
+
+    document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", switchAria);
+    });
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -314,6 +323,8 @@
   function getPrimaryDocsUrl() {
     switch (getCurrentPage()) {
       case "home":
+        return DOCS_PORTAL.home;
+      case "why":
         return DOCS_PORTAL.home;
       case "layers":
         return DOCS_PORTAL.architecture;
